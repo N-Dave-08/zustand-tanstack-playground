@@ -18,6 +18,8 @@ interface CounterStore {
   Zustand gives us a "set" function.
 
   We use "set" whenever we want to update the store.
+
+  "set" is just a name we set, not built-in in zustand
 */
 export const useCounterStore = create<CounterStore>((set) => ({
   /*
