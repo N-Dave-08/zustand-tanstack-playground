@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import CounterDisplay from "./components/counter-display";
-import IncrementButton from "./components/increment-button";
+import CounterDisplay from "../components/counter-display";
+import IncrementButton from "../components/increment-button";
 
 export default function Home() {
   const [count, setCount] = useState(0);
