@@ -1,18 +1,63 @@
 import { create } from "zustand";
 
+/*
+  This defines the shape of our global store.
+
+  The store will contain:
+  - count (the state)
+  - increment (the action that updates the state)
+*/
 interface CounterStore {
   count: number;
   increment: () => void;
 }
 
+/*
+  create() creates a global store.
+
+  Zustand gives us a "set" function.
+
+  We use "set" whenever we want to update the store.
+*/
 export const useCounterStore = create<CounterStore>((set) => ({
+  /*
+    Initial state
+
+    Think of it like:
+
+    {
+      count: 0
+    }
+  */
   count: 0,
 
-  increment: () => {
+  /*
+    Action
+
+    This function updates the state.
+  */
+  increment: () =>
     set((state) => ({
+      /*
+        state is the CURRENT store state.
+
+        If count is currently 0:
+
+        state = {
+          count: 0
+        }
+
+        Then we return:
+
+        {
+          count: 1
+        }
+
+        Zustand updates the store and notifies
+        all subscribed components.
+      */
       count: state.count + 1,
-    }));
-  },
+    })),
 }));
 
 // ==== global state ====

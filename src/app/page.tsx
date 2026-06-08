@@ -12,7 +12,8 @@ export default function Home() {
     <div>
       <CounterDisplay count={count} />
       <IncrementButton onIncrement={() => setCount(count + 1)} />
-
+      /* Notice: No useState No props Home doesn't know anything about count
+      anymore. Zustand owns the state. */
       <CounterDisplayZustand />
       <IncrementButtonZustand />
     </div>
