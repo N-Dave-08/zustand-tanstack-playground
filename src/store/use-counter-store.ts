@@ -66,3 +66,41 @@ export const useCounterStore = create<CounterStore>((set) => ({
 //   count: 0,
 //   increment: Function
 // }
+
+// ==== Mental Model ====
+
+// Imagine Zustand as a shared box.
+
+//           ZUSTAND STORE
+//         ┌──────────────┐
+//         │ count = 0    │
+//         └──────────────┘
+
+// CounterDisplay looks inside:
+
+//           ZUSTAND STORE
+//         ┌──────────────┐
+//         │ count = 0    │
+//         └──────────────┘
+//                ▲
+//                │
+//          CounterDisplay
+
+//      IncrementButton updates it:
+
+//          IncrementButton
+//                 │
+//                 ▼
+//          count = count + 1
+//                 │
+//                 ▼
+//           ZUSTAND STORE
+//         ┌──────────────┐
+//         │ count = 1    │
+//         └──────────────┘
+
+// Then Zustand tells everyone watching:
+
+// "Hey, count changed!"
+
+// and only the components that care about count update.
